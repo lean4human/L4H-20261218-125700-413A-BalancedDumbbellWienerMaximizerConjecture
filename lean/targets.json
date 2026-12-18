@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-125700-413A-BalancedDumbbellWienerMaximizerConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b7fb60cb8b51a9430b2c64f0f9ff640790dbaea3d8059e77ec8c015461e90d4f",
+      "source": {
+        "revision": "a7ddb35f3bd0e8c90f41f40ab8f821f291c7a2fd",
+        "path": "README.md",
+        "sha256": "48d48bd9b3656810689088e992508a0e80343bbeb83a54ce6e7b79f60c1242e6",
+        "authors": [
+          "Martin Knor",
+          "Muhammad Imran",
+          "Muhammad Kamran Jamil",
+          "Riste Škrekovski"
+        ],
+        "locator": "Symmetry, 2020, Section 4, Further Work, printed page 8, second bullet on the maximum Wiener index. Graph conventions and exact vertex deletion definition in Section 1, pages 1–2. Dumbbell construction in Section 3.1, pages 6–7.",
+        "prior_credit": "The four paper authors posed the conjecture in 2020. Knor, Škrekovski, and Tepeh restated it as Conjecture 67 in 2023. Trureturing contributors gave a complete formal disproof at the pinned revision f756fd7a6fd9869b09ad875b9114a42b6a8d663d. Two cliques of order five sharing one vertex give a connected graph on nine vertices of exact apex index six and Wiener index 52. The proof bounds every competitor by 52. The witness has twenty edges and the proposed dumbbell has ten, which rules out isomorphism."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $\\ell\\ge 3$ and $n\\ge \\ell+1$, let $G$ be a connected simple graph on $n$ vertices of exact apex index $\\ell$. Suppose $W(H)\\le W(G)$ for every connected simple graph $H$ on $n$ vertices of exact apex index $\\ell$. The conjecture asserts that\n$$\nG\\cong D_c(a,b),\\qquad a=\\lceil\\ell/2\\rceil,\\quad b=\\lfloor\\ell/2\\rfloor,\\quad c=n-\\ell.\n$$\n\nThe second bullet of Section 4 in the 2020 paper reads “Maximum of Wiener index for bigger $\\ell$. Let $G$ be an $\\ell$-apex tree on $n$ vertices, where $\\ell \\ge 3$ and $n \\ge \\ell+1$, such that $G$ has maximum Wiener index. It seems that $G$ is the balanced dumbbell graph. i.e. $G \\cong D_c(a,b)$, where $a=\\lceil\\ell/2\\rceil$, $b=\\lfloor\\ell/2\\rfloor$, and $c=n-\\ell$.”",
+          "title": "Balanced dumbbell conjecture for the maximum Wiener index of apex trees",
+          "value": "Formalization makes the exact deletion condition, comparison with every graph in the same class, and conclusion up to isomorphism explicit."
+        },
+        "zh": {
+          "statement": "对任意整数 $\\ell\\ge 3$ 和 $n\\ge \\ell+1$，设 $G$ 是有 $n$ 个顶点、顶点删除数恰为 $\\ell$ 的连通简单图。假设对每个有 $n$ 个顶点、顶点删除数恰为 $\\ell$ 的连通简单图 $H$，都有 $W(H)\\le W(G)$。猜想断言\n$$\nG\\cong D_c(a,b),\\qquad a=\\lceil\\ell/2\\rceil,\\quad b=\\lfloor\\ell/2\\rfloor,\\quad c=n-\\ell.\n$$\n\n2020 年论文第 4 节第二条的原文译为“较大 $\\ell$ 的最大维纳指数。设 $G$ 是有 $n$ 个顶点的 $\\ell$-顶树，其中 $\\ell\\ge 3$ 且 $n\\ge \\ell+1$，并且 $G$ 的维纳指数最大。看来 $G$ 是平衡哑铃图，即 $G\\cong D_c(a,b)$，其中 $a=\\lceil\\ell/2\\rceil$、$b=\\lfloor\\ell/2\\rfloor$，且 $c=n-\\ell$。”",
+          "title": "顶树的最大维纳指数与平衡哑铃图猜想",
+          "value": "形式化明确了顶点删除数必须取最小值、维纳指数须与同一类中的所有图比较，以及结论是图同构。"
+        }
+      }
+    }
+  }
 }
