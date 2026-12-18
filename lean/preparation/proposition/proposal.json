@@ -1,0 +1,168 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All graphs are finite, simple and undirected.",
+      "id": "finite-simple-undirected-en",
+      "lean_fragment": "  ∀ (n ℓ : ℕ), 3 ≤ ℓ → ℓ + 1 ≤ n →\n    ∀ G : SimpleGraph (Fin n), G.Connected → IsApexTree G ℓ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "所有图都是有限、简单、无向图。",
+      "id": "finite-simple-undirected-zh",
+      "lean_fragment": "  ∀ (n ℓ : ℕ), 3 ≤ ℓ → ℓ + 1 ≤ n →\n    ∀ G : SimpleGraph (Fin n), G.Connected → IsApexTree G ℓ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of integers $\\ell\\ge 3$ and $n\\ge \\ell+1$, let $G$ be a connected simple graph on $n$ vertices of exact apex index $\\ell$.",
+      "id": "parameter-bounds-connected-candidate-en",
+      "lean_fragment": "  ∀ (n ℓ : ℕ), 3 ≤ ℓ → ℓ + 1 ≤ n →\n    ∀ G : SimpleGraph (Fin n), G.Connected → IsApexTree G ℓ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对任意整数 $\\ell\\ge 3$ 和 $n\\ge \\ell+1$，设 $G$ 是有 $n$ 个顶点、顶点删除数恰为 $\\ell$ 的连通简单图。",
+      "id": "parameter-bounds-connected-candidate-zh",
+      "lean_fragment": "  ∀ (n ℓ : ℕ), 3 ≤ ℓ → ℓ + 1 ≤ n →\n    ∀ G : SimpleGraph (Fin n), G.Connected → IsApexTree G ℓ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The apex index of a connected graph is the minimum number of vertices whose deletion leaves an induced tree. Thus a graph of exact apex index $\\ell$ admits such a deletion of size $\\ell$ and no smaller one.",
+      "id": "exact-apex-deletion-en",
+      "lean_fragment": "private def deleteVertices {V : Type*} [DecidableEq V]\n    (G : SimpleGraph V) (removed : Finset V) : SimpleGraph {v : V // v ∉ removed} :=\n  G.induce {v | v ∉ removed}\n\n/-- Exactly the minimum number of vertex deletions leaving an induced tree. -/\nprivate def IsApexTree {V : Type*} [DecidableEq V] (G : SimpleGraph V) (ℓ : ℕ) : Prop :=\n  (∃ removed : Finset V, removed.card = ℓ ∧ (deleteVertices G removed).IsTree) ∧\n    ∀ removed : Finset V, removed.card < ℓ → ¬ (deleteVertices G removed).IsTree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "连通图的顶点删除数是使剩余顶点诱导出一棵树所需删除的最少顶点数。顶点删除数恰为 $\\ell$ 的图称为 $\\ell$-顶树，即删去某个大小为 $\\ell$ 的顶点集可以得到诱导树，且删去更少的顶点无法得到诱导树。",
+      "id": "exact-apex-deletion-zh",
+      "lean_fragment": "private def deleteVertices {V : Type*} [DecidableEq V]\n    (G : SimpleGraph V) (removed : Finset V) : SimpleGraph {v : V // v ∉ removed} :=\n  G.induce {v | v ∉ removed}\n\n/-- Exactly the minimum number of vertex deletions leaving an induced tree. -/\nprivate def IsApexTree {V : Type*} [DecidableEq V] (G : SimpleGraph V) (ℓ : ℕ) : Prop :=\n  (∃ removed : Finset V, removed.card = ℓ ∧ (deleteVertices G removed).IsTree) ∧\n    ∀ removed : Finset V, removed.card < ℓ → ¬ (deleteVertices G removed).IsTree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Wiener index $W(G)$ sums the shortest-path distance $d_G(u,v)$ over all unordered pairs $\\{u,v\\}$ of distinct vertices.",
+      "id": "wiener-index-en",
+      "lean_fragment": "private noncomputable def wiener {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ :=\n  ∑ u : Fin n, ∑ v : Fin n, if u < v then G.dist u v else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "维纳指数 $W(G)$ 是所有由不同顶点组成的无序对 $\\{u,v\\}$ 的最短路距离 $d_G(u,v)$ 之和。",
+      "id": "wiener-index-zh",
+      "lean_fragment": "private noncomputable def wiener {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ :=\n  ∑ u : Fin n, ∑ v : Fin n, if u < v then G.dist u v else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose $W(H)\\le W(G)$ for every connected simple graph $H$ on $n$ vertices of exact apex index $\\ell$.",
+      "id": "whole-competitor-class-en",
+      "lean_fragment": "(∀ H : SimpleGraph (Fin n), H.Connected → IsApexTree H ℓ → wiener H ≤ wiener G) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "假设对每个有 $n$ 个顶点、顶点删除数恰为 $\\ell$ 的连通简单图 $H$，都有 $W(H)\\le W(G)$。",
+      "id": "whole-competitor-class-zh",
+      "lean_fragment": "(∀ H : SimpleGraph (Fin n), H.Connected → IsApexTree H ℓ → wiener H ≤ wiener G) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "To construct $D_c(a,b)$, take a path $v_1,\\ldots,v_c$ on $c$ vertices and two cliques $K_a$ and $K_b$, with all three vertex sets pairwise disjoint. Add one edge from $v_1$ to a vertex of $K_a$ and one from $v_c$ to a vertex of $K_b$. When $c=1$ the two attachment edges meet at the sole path vertex.",
+      "id": "dumbbell-construction-en",
+      "lean_fragment": "private def dumbbellForward (a b c u v : ℕ) : Prop :=\n  (u < v ∧ (v < a ∨ (a + c ≤ u ∧ v < a + c + b))) ∨\n    (a ≤ u ∧ v < a + c ∧ u + 1 = v) ∨\n    (u < a ∧ a = v ∧ 0 < c ∧ u + 1 = v) ∨\n    (a ≤ u ∧ u + 1 = a + c ∧ v = a + c ∧ 0 < b)\n\n/-- The source graph on three disjoint vertex blocks. -/\nprivate def dumbbell (a b c : ℕ) : SimpleGraph (Fin (a + c + b)) where\n  Adj u v := dumbbellForward a b c u.val v.val ∨ dumbbellForward a b c v.val u.val\n  symm := ⟨fun _ _ h => h.symm⟩\n  loopless := ⟨by\n    intro u\n    simp only [or_self, dumbbellForward]\n    omega⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "构造 $D_c(a,b)$ 时，取一条由 $c$ 个顶点组成的路径 $v_1,\\ldots,v_c$，以及两个完全图 $K_a$ 和 $K_b$，三者的顶点集两两不交。从 $v_1$ 向 $K_a$ 的一个顶点连一条边，再从 $v_c$ 向 $K_b$ 的一个顶点连一条边。当 $c=1$ 时，两条连接边共用路径中唯一的顶点。",
+      "id": "dumbbell-construction-zh",
+      "lean_fragment": "private def dumbbellForward (a b c u v : ℕ) : Prop :=\n  (u < v ∧ (v < a ∨ (a + c ≤ u ∧ v < a + c + b))) ∨\n    (a ≤ u ∧ v < a + c ∧ u + 1 = v) ∨\n    (u < a ∧ a = v ∧ 0 < c ∧ u + 1 = v) ∨\n    (a ≤ u ∧ u + 1 = a + c ∧ v = a + c ∧ 0 < b)\n\n/-- The source graph on three disjoint vertex blocks. -/\nprivate def dumbbell (a b c : ℕ) : SimpleGraph (Fin (a + c + b)) where\n  Adj u v := dumbbellForward a b c u.val v.val ∨ dumbbellForward a b c v.val u.val\n  symm := ⟨fun _ _ h => h.symm⟩\n  loopless := ⟨by\n    intro u\n    simp only [or_self, dumbbellForward]\n    omega⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nG\\cong D_c(a,b),\\qquad a=\\lceil\\ell/2\\rceil,\\quad b=\\lfloor\\ell/2\\rfloor,\\quad c=n-\\ell.\n$$",
+      "id": "balanced-isomorphism-en",
+      "lean_fragment": "private def balancedDumbbell (n ℓ : ℕ) :\n    SimpleGraph (Fin ((ℓ + 1) / 2 + (n - ℓ) + ℓ / 2)) :=\n  dumbbell ((ℓ + 1) / 2) (ℓ / 2) (n - ℓ)\n\n/-- The unnumbered conjecture of Knor, Imran, Jamil, and Škrekovski (2020). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n ℓ : ℕ), 3 ≤ ℓ → ℓ + 1 ≤ n →\n    ∀ G : SimpleGraph (Fin n), G.Connected → IsApexTree G ℓ →\n      (∀ H : SimpleGraph (Fin n), H.Connected → IsApexTree H ℓ → wiener H ≤ wiener G) →\n      Nonempty (G ≃g balancedDumbbell n ℓ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nG\\cong D_c(a,b),\\qquad a=\\lceil\\ell/2\\rceil,\\quad b=\\lfloor\\ell/2\\rfloor,\\quad c=n-\\ell.\n$$",
+      "id": "balanced-isomorphism-zh",
+      "lean_fragment": "private def balancedDumbbell (n ℓ : ℕ) :\n    SimpleGraph (Fin ((ℓ + 1) / 2 + (n - ℓ) + ℓ / 2)) :=\n  dumbbell ((ℓ + 1) / 2) (ℓ / 2) (n - ℓ)\n\n/-- The unnumbered conjecture of Knor, Imran, Jamil, and Škrekovski (2020). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n ℓ : ℕ), 3 ≤ ℓ → ℓ + 1 ≤ n →\n    ∀ G : SimpleGraph (Fin n), G.Connected → IsApexTree G ℓ →\n      (∀ H : SimpleGraph (Fin n), H.Connected → IsApexTree H ℓ → wiener H ≤ wiener G) →\n      Nonempty (G ≃g balancedDumbbell n ℓ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The second bullet of Section 4 in the 2020 paper reads “Maximum of Wiener index for bigger $\\ell$. Let $G$ be an $\\ell$-apex tree on $n$ vertices, where $\\ell \\ge 3$ and $n \\ge \\ell+1$, such that $G$ has maximum Wiener index. It seems that $G$ is the balanced dumbbell graph. i.e. $G \\cong D_c(a,b)$, where $a=\\lceil\\ell/2\\rceil$, $b=\\lfloor\\ell/2\\rfloor$, and $c=n-\\ell$.”",
+      "id": "original-conjecture-quote-en",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n ℓ : ℕ), 3 ≤ ℓ → ℓ + 1 ≤ n →\n    ∀ G : SimpleGraph (Fin n), G.Connected → IsApexTree G ℓ →\n      (∀ H : SimpleGraph (Fin n), H.Connected → IsApexTree H ℓ → wiener H ≤ wiener G) →\n      Nonempty (G ≃g balancedDumbbell n ℓ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2020 年论文第 4 节第二条的原文译为“较大 $\\ell$ 的最大维纳指数。设 $G$ 是有 $n$ 个顶点的 $\\ell$-顶树，其中 $\\ell\\ge 3$ 且 $n\\ge \\ell+1$，并且 $G$ 的维纳指数最大。看来 $G$ 是平衡哑铃图，即 $G\\cong D_c(a,b)$，其中 $a=\\lceil\\ell/2\\rceil$、$b=\\lfloor\\ell/2\\rfloor$，且 $c=n-\\ell$。”",
+      "id": "original-conjecture-quote-zh",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n ℓ : ℕ), 3 ≤ ℓ → ℓ + 1 ≤ n →\n    ∀ G : SimpleGraph (Fin n), G.Connected → IsApexTree G ℓ →\n      (∀ H : SimpleGraph (Fin n), H.Connected → IsApexTree H ℓ → wiener H ≤ wiener G) →\n      Nonempty (G ≃g balancedDumbbell n ℓ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-aec2eab50a2eca3072ae4ed4af2e04b417c356a2",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement makes minimum vertex deletion explicit, compares each candidate to every connected graph of the same order and exact deletion count, and expresses the proposed extremal shape by graph isomorphism. The credited prior disproof settles the original conjecture.",
+      "credit": "Martin Knor, Muhammad Imran, Muhammad Kamran Jamil and Riste Škrekovski posed the conjecture in the second bullet of Section Four of their 2020 Symmetry article. Martin Knor, Riste Škrekovski and Aleksandra Tepeh restated it in 2023 with attribution to that paper. The pinned Trureturing development provides the complete disproof. Two five-vertex cliques sharing one vertex attain the global maximum over the relevant class and have a different number of edges from the proposed dumbbell.",
+      "motivation": "The authors studied extreme distance-based indices for graphs that become trees after vertex deletion. Having obtained results for single-vertex deletion, they asked whether Wiener index maximizers for larger deletion numbers always have two balanced end cliques and a connecting path.",
+      "statement": "For every pair of integers $\\ell\\ge 3$ and $n\\ge \\ell+1$, let $G$ be a connected simple graph on $n$ vertices of exact apex index $\\ell$. Suppose $W(H)\\le W(G)$ for every connected simple graph $H$ on $n$ vertices of exact apex index $\\ell$. The conjecture asserts that\n$$\nG\\cong D_c(a,b),\\qquad a=\\lceil\\ell/2\\rceil,\\quad b=\\lfloor\\ell/2\\rfloor,\\quad c=n-\\ell.\n$$\n\nThe second bullet of Section 4 in the 2020 paper reads “Maximum of Wiener index for bigger $\\ell$. Let $G$ be an $\\ell$-apex tree on $n$ vertices, where $\\ell \\ge 3$ and $n \\ge \\ell+1$, such that $G$ has maximum Wiener index. It seems that $G$ is the balanced dumbbell graph. i.e. $G \\cong D_c(a,b)$, where $a=\\lceil\\ell/2\\rceil$, $b=\\lfloor\\ell/2\\rfloor$, and $c=n-\\ell$.”",
+      "title": "Balanced dumbbell conjecture for the maximum Wiener index of apex trees"
+    },
+    "zh": {
+      "contribution": "形式化明确要求诱导树所需的最小顶点删除数，并把候选图与所有阶数和精确删除数相同的连通图比较。原猜想指定的极值形状用图同构表示。已署名的既有完整反证解决了原猜想。",
+      "credit": "Martin Knor、Muhammad Imran、Muhammad Kamran Jamil 和 Riste Škrekovski 在二零二零年发表于 Symmetry 的论文第四节第二条提出猜想。Martin Knor、Riste Škrekovski 和 Aleksandra Tepeh 于二零二三年重述并注明原出处。固定版本的 Trureturing 形式化证明给出完整反证。两个五顶点完全图共用一个顶点构成的图达到相关图类的维纳指数全局最大值，且边数与指定哑铃图不同。",
+      "motivation": "作者研究删去顶点后能得到树的图的距离类指数极值。在解决单顶点删除情形之后，他们进一步猜想对于较大删除数，维纳指数最大的图总是由两端大小平衡的完全图及连接路径组成。",
+      "statement": "对任意整数 $\\ell\\ge 3$ 和 $n\\ge \\ell+1$，设 $G$ 是有 $n$ 个顶点、顶点删除数恰为 $\\ell$ 的连通简单图。假设对每个有 $n$ 个顶点、顶点删除数恰为 $\\ell$ 的连通简单图 $H$，都有 $W(H)\\le W(G)$。猜想断言\n$$\nG\\cong D_c(a,b),\\qquad a=\\lceil\\ell/2\\rceil,\\quad b=\\lfloor\\ell/2\\rfloor,\\quad c=n-\\ell.\n$$\n\n2020 年论文第 4 节第二条的原文译为“较大 $\\ell$ 的最大维纳指数。设 $G$ 是有 $n$ 个顶点的 $\\ell$-顶树，其中 $\\ell\\ge 3$ 且 $n\\ge \\ell+1$，并且 $G$ 的维纳指数最大。看来 $G$ 是平衡哑铃图，即 $G\\cong D_c(a,b)$，其中 $a=\\lceil\\ell/2\\rceil$、$b=\\lfloor\\ell/2\\rfloor$，且 $c=n-\\ell$。”",
+      "title": "顶树的最大维纳指数与平衡哑铃图猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-125700-413A-BalancedDumbbellWienerMaximizerConjecture",
+  "review_scope": {
+    "boundary_cases": "The apex parameter begins at three. At n equal to ℓ plus one the candidate class is empty, since retaining the endpoints of any edge needs only n minus two deletions. The original inclusive bound remains. The prescribed blocks are positive. At a one-vertex path both attachments meet at that vertex. Odd and even apex parameters give the exact ceiling and floor, including cliques of order one or two. The specified dumbbell has smaller apex index than prescribed: keeping the whole path and the attachment vertex plus a second vertex in each clique whenever available induces a tree using fewer than ℓ deletions. This is a feature of the literal conjecture and its formula.\n\n最小删除数为三。阶数等于删除数加一时，连通图只需保留一条边的两端即可用阶数减二次删除得到树，因此候选类为空，保留原下界。三个块均为正，路径只有一个顶点时连接边共用此顶点。删除数的奇偶情形均使用精确上下取整，包括一或二顶点完全图。指定哑铃图实际最小删除数较小，因为保留整条路径和两侧连接顶点，并在有条件时各保留另一顶点，即可用更少的删除得到诱导树。这是原猜想公式本身的性质。",
+    "correspondence": {
+      "conclusion": "Every maximizer is asserted to be isomorphic to the graph whose clique sizes are the ceiling and floor of half the apex index, and whose path vertex count is the order minus that index. The target uses exactly this construction and existence of graph isomorphism.\n\n每个极值图须同构于指定图，两完全图大小为删除数一半的上下取整，路径顶点数为阶数减删除数。目标使用该构造和同构存在性。",
+      "correspondence": "The supplied context binds revision 3 to source commit aec2eab50a2eca3072ae4ed4af2e04b417c356a2 and target digest b7fb60cb8b51a9430b2c64f0f9ff640790dbaea3d8059e77ec8c015461e90d4f. The local target SHA-256 and corrected admin Lean string agree exactly. The local README SHA-256 is a105f8c369e6ece426959a152403a3fc3a2936a1b52760bdae221b261c40e7ae. Both titles, statement, definitions and source blocks match the corrected administrative text, as do English authors, locator and prior credit. All 75 formula occurrences render with locked KaTeX 0.19.1, with 22 in each statement, 15 in English assumptions and 16 in Chinese assumptions. Statement formula multisets match after whitespace normalization, and the Chinese assumption block adds one occurrence of the apex-index symbol to name the graph class. The seven target declarations match the pinned upstream declarations after proposition renaming and whitespace normalization.\n\n冻结上下文、精确目标摘要及校正管理记录中的 Lean 字符串一致。双语题名、题面、定义、来源以及英文署名、定位和既有成果说明与校正记录一致。固定 KaTeX 成功渲染全部 75 处公式，两题面各 22 处，英文假设 15 处、中文假设 16 处。两题面公式除语序和空白外相同，中文假设额外一次删除数符号用于命名图类。七个 Lean 定义经命题改名及空白规范后与固定上游定义一致。",
+      "definitions": "The first source assumes finite simple connected undirected graphs, defines the exact minimum of vertex deletions leaving a tree, sums shortest-path distances over unordered vertex pairs and constructs the dumbbell from two cliques and a vertex-disjoint path with an attachment at each end. The Lean definitions implement these operations. https://mdpi-res.com/d_attachment/symmetry/symmetry-12-00802/article_deploy/symmetry-12-00802.pdf#page=1 https://mdpi-res.com/d_attachment/symmetry/symmetry-12-00802/article_deploy/symmetry-12-00802.pdf#page=2 https://mdpi-res.com/d_attachment/symmetry/symmetry-12-00802/article_deploy/symmetry-12-00802.pdf#page=6 https://mdpi-res.com/d_attachment/symmetry/symmetry-12-00802/article_deploy/symmetry-12-00802.pdf#page=7 https://arxiv.org/pdf/2303.11405v1#page=25\n\n原文约定有限简单连通无向图，要求诱导树的最小删除数，以无序顶点对最短路距离求和，并用两完全图及不交路径和两条连接边构造哑铃图。Lean 实现相同操作。",
+      "hypotheses": "Both localized statements preserve the inclusive lower bounds, exact order and connectedness and minimum deletion count of the candidate and every competitor. The full comparison quantifies every connected graph of the same exact class.\n\n两种语言均保留含等号的参数下界、精确阶数、候选和每个竞争图的连通性及最小删除数。完整比较覆盖同一精确图类的所有连通图。",
+      "reviewer": "site-review-i5BA8MssG0nPfXJcOtCgTRcvcTU-DUERvjhO-Iepyps",
+      "scope": "The second bullet alone is the registered question. The first and third bullets about modified generalized degree distance and minimum connective eccentricity specify independent questions. The original-conjecture reference gives the four authors and year 2020. The distinct 2023 citation credits the restatement and the separate prior-solution reference credits the pinned theorem result, which proves the negation of the whole claim. https://mdpi-res.com/d_attachment/symmetry/symmetry-12-00802/article_deploy/symmetry-12-00802.pdf#page=8 https://arxiv.org/pdf/2303.11405v1#page=25 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/Distances/ApexWienerRefutation.lean#L650-L659\n\n登记范围是原论文第二条。第一和第三条分别讨论修正广义度距离和最小连通偏心指数，保持独立范围。原创引用列四位作者及 2020 年，另一引用列 2023 年重述，独立的既有解答引用指向证明整个猜想之否定的固定定理。",
+      "source_statement": "The unnumbered first source is the second bullet of Section 4, Further Work, printed page 8 of Remarks on Distance Based Topological Indices for ℓ-Apex Trees, Symmetry 12(5), article 802, DOI 10.3390/sym12050802, published 12 May 2020. Selected topics on Wiener index, arXiv:2303.11405v1 (2023), page 25, restates the assertion as Conjecture 67 and attributes it to reference [48]. The bounds, graph class, maximality and balanced-dumbbell formula coincide. https://mdpi-res.com/d_attachment/symmetry/symmetry-12-00802/article_deploy/symmetry-12-00802.pdf#page=8 https://arxiv.org/pdf/2303.11405v1#page=25\n\n第一来源是 2020 年论文印刷页第 8 页第 4 节第二条。2023 年综述第 25 页猜想 67 明确归于参考文献 [48]，参数界、图类、极大性与平衡哑铃公式相同。"
+    },
+    "dependencies": "The target imports Mathlib and relies on finite sets, labeled finite graphs, induced graphs, trees, graph distance and graph isomorphisms. In the pinned proof, no_four_vertex_tree excludes induced four-vertex trees by the exact deletion minimum. The exclusion of induced four-vertex paths and claws produces a complete join across a nonempty partition and triangle-free induced complements. The finite Turán bound gives at most sixteen complement edges. Every distinct pair has distance one or two, so the universal bound is 36 plus 16. The glued-clique graph attains this bound, qualifies by gluedK5_isApexTree and gluedK5_connected, and differs from the proposed dumbbell by edge count. refute_of_global_bound applies the entire claim to that maximal witness, and theorem result proves ¬ claim. This review checked the source, rendered formulas and read the pinned proof text statically. Elaboration and source admission belong to the official workflows. https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/Distances/ApexWienerRefutation.lean#L257-L305 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/Distances/ApexWienerRefutation.lean#L335-L351 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/Distances/ApexWienerRefutation.lean#L420-L507 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/Distances/ApexWienerRefutation.lean#L509-L522 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/Distances/ApexWienerRefutation.lean#L568-L586 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/Distances/ApexWienerRefutation.lean#L608-L659\n\n目标依赖 Mathlib 的有限集合、标号有限图、诱导图、树、图距离及同构。固定证明以最小删除数排除四顶点诱导树，从而排除诱导路径和爪图，得到非空划分两侧完全连接且两侧诱导补图无三角形。Turán 界及有限算术给出至多十六条非边，每对不同顶点距离为一或二，故全局上界为三十六加十六。共用顶点的完全图达到此界，精确删除数和连通性均有证明，边数排除与指定图的同构。refute_of_global_bound 用极值反例反证整个命题，result 证明 claim 的否定。本次静态核对原文和证明源码并运行公式渲染，展开检查及正式准入属于官方流程。",
+    "domains": "The admitted integers are positive so Lean natural numbers preserve their range. Fin n labels arbitrary n-vertex graphs, Finset represents vertex subsets, SimpleGraph represents simple undirected adjacency and IsTree requires connected acyclic induced survivors. Distances and sums are natural numbers.\n\n所允许整数均为正数，自然数量化与原范围等价。Fin n 可标号任意 n 顶点图，Finset 表示顶点子集，SimpleGraph 表示简单无向邻接，IsTree 要求剩余诱导图连通无环。距离和求和均为自然数。",
+    "nonvacuity": "For ℓ at least three and n at least ℓ plus two, take a clique on ℓ plus two vertices and attach a path of n minus ℓ minus two additional vertices, with no attachment needed when the path is empty. Every induced tree meets the clique in at most two vertices, and retaining an attachment vertex, another clique vertex and the entire path attains the exact deletion minimum. This finite nonempty class has a maximizer. In the pinned witness at n nine and ℓ six, the glued cliques have exact apex index six, Wiener index 52 and twenty edges. The global bound is 52 and the proposed dumbbell has ten edges. https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/Distances/ApexWienerRefutation.lean#L118-L138 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/Distances/ApexWienerRefutation.lean#L248-L265 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/Distances/ApexWienerRefutation.lean#L650-L659\n\n删除数至少为三且阶数至少为删除数加二时，取大小为删除数加二的完全图并接上补足阶数的路径，路径为空时无需连接。诱导树至多保留两个完全图顶点，保留整个路径及完全图中两个适当顶点即可达到最小删除数。有限非空图类有极值图。固定证明的九顶点六顶树反例指数为 52、有二十条边，整个图类上界为 52，而按原式指定的哑铃有十条边。",
+    "preparer": "site-publication-aec2eab50a2eca3072ae4ed4af2e04b417c356a2",
+    "reviewer": "site-review-i5BA8MssG0nPfXJcOtCgTRcvcTU-DUERvjhO-Iepyps",
+    "source_sha256": "a105f8c369e6ece426959a152403a3fc3a2936a1b52760bdae221b261c40e7ae",
+    "target_digest": "b7fb60cb8b51a9430b2c64f0f9ff640790dbaea3d8059e77ec8c015461e90d4f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Martin Knor",
+      "Muhammad Imran",
+      "Muhammad Kamran Jamil",
+      "Riste Škrekovski"
+    ],
+    "locator": "Symmetry, 2020, Section 4, Further Work, printed page 8, second bullet on the maximum Wiener index. Graph conventions and exact vertex deletion definition in Section 1, pages 1–2. Dumbbell construction in Section 3.1, pages 6–7.",
+    "path": "README.md",
+    "prior_credit": "The four paper authors posed the conjecture in 2020. Knor, Škrekovski, and Tepeh restated it as Conjecture 67 in 2023. Trureturing contributors gave a complete formal disproof at the pinned revision f756fd7a6fd9869b09ad875b9114a42b6a8d663d. Two cliques of order five sharing one vertex give a connected graph on nine vertices of exact apex index six and Wiener index 52. The proof bounds every competitor by 52. The witness has twenty edges and the proposed dumbbell has ten, which rules out isomorphism.",
+    "revision": "aec2eab50a2eca3072ae4ed4af2e04b417c356a2",
+    "sha256": "a105f8c369e6ece426959a152403a3fc3a2936a1b52760bdae221b261c40e7ae"
+  },
+  "source_digest": "a105f8c369e6ece426959a152403a3fc3a2936a1b52760bdae221b261c40e7ae",
+  "sources": {
+    "README.md": {
+      "sha256": "a105f8c369e6ece426959a152403a3fc3a2936a1b52760bdae221b261c40e7ae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph Finset\nopen scoped BigOperators\n\n/-- Delete vertices and retain every edge between survivors. -/\nprivate def deleteVertices {V : Type*} [DecidableEq V]\n    (G : SimpleGraph V) (removed : Finset V) : SimpleGraph {v : V // v ∉ removed} :=\n  G.induce {v | v ∉ removed}\n\n/-- Exactly the minimum number of vertex deletions leaving an induced tree. -/\nprivate def IsApexTree {V : Type*} [DecidableEq V] (G : SimpleGraph V) (ℓ : ℕ) : Prop :=\n  (∃ removed : Finset V, removed.card = ℓ ∧ (deleteVertices G removed).IsTree) ∧\n    ∀ removed : Finset V, removed.card < ℓ → ¬ (deleteVertices G removed).IsTree\n\n/-- Sum shortest-path distances over unordered distinct vertex pairs. -/\nprivate noncomputable def wiener {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ :=\n  ∑ u : Fin n, ∑ v : Fin n, if u < v then G.dist u v else 0\n\n/-- Increasing edges on consecutive blocks of sizes a, c, and b.\nThe middle block is the path. Two attachment edges link the cliques to it. -/\nprivate def dumbbellForward (a b c u v : ℕ) : Prop :=\n  (u < v ∧ (v < a ∨ (a + c ≤ u ∧ v < a + c + b))) ∨\n    (a ≤ u ∧ v < a + c ∧ u + 1 = v) ∨\n    (u < a ∧ a = v ∧ 0 < c ∧ u + 1 = v) ∨\n    (a ≤ u ∧ u + 1 = a + c ∧ v = a + c ∧ 0 < b)\n\n/-- The source graph on three disjoint vertex blocks. -/\nprivate def dumbbell (a b c : ℕ) : SimpleGraph (Fin (a + c + b)) where\n  Adj u v := dumbbellForward a b c u.val v.val ∨ dumbbellForward a b c v.val u.val\n  symm := ⟨fun _ _ h => h.symm⟩\n  loopless := ⟨by\n    intro u\n    simp only [or_self, dumbbellForward]\n    omega⟩\n\n/-- The balanced dumbbell specified at order n and apex index ℓ. -/\nprivate def balancedDumbbell (n ℓ : ℕ) :\n    SimpleGraph (Fin ((ℓ + 1) / 2 + (n - ℓ) + ℓ / 2)) :=\n  dumbbell ((ℓ + 1) / 2) (ℓ / 2) (n - ℓ)\n\n/-- The unnumbered conjecture of Knor, Imran, Jamil, and Škrekovski (2020). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n ℓ : ℕ), 3 ≤ ℓ → ℓ + 1 ≤ n →\n    ∀ G : SimpleGraph (Fin n), G.Connected → IsApexTree G ℓ →\n      (∀ H : SimpleGraph (Fin n), H.Connected → IsApexTree H ℓ → wiener H ≤ wiener G) →\n      Nonempty (G ≃g balancedDumbbell n ℓ)\n",
+    "state": "preparing",
+    "target_digest": "b7fb60cb8b51a9430b2c64f0f9ff640790dbaea3d8059e77ec8c015461e90d4f"
+  },
+  "target_id": "proposition"
+}
