@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "b7fb60cb8b51a9430b2c64f0f9ff640790dbaea3d8059e77ec8c015461e90d4f",
       "source": {
-        "revision": "a7ddb35f3bd0e8c90f41f40ab8f821f291c7a2fd",
+        "revision": "aec2eab50a2eca3072ae4ed4af2e04b417c356a2",
         "path": "README.md",
-        "sha256": "48d48bd9b3656810689088e992508a0e80343bbeb83a54ce6e7b79f60c1242e6",
+        "sha256": "a105f8c369e6ece426959a152403a3fc3a2936a1b52760bdae221b261c40e7ae",
         "authors": [
           "Martin Knor",
           "Muhammad Imran",
